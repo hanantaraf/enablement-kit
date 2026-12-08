@@ -1,0 +1,7 @@
+Experiment one: prefix caching. When every request starts with the same long
+system prompt, the server can reuse the work instead of recomputing it.
+Measured, with a five hundred token shared prompt: first token drops from
+sixty five milliseconds to twenty four — nearly three times faster. At eight
+users, almost six times. And here is the honest part: I first measured this
+feature as useless, because my test prompts shared nothing. The negative
+result stayed in the repo. It proves when the feature works.

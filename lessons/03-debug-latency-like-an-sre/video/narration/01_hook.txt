@@ -1,0 +1,4 @@
+A user reports: the chatbot feels slow. Slow is never one thing. It can be a
+queue, a cache miss, or a kernel falling off its fast path. S R Es don't say
+"it's slow" — they say which number moved, and why. After this lesson, so do
+you. Lesson three: debug latency like an S R E.

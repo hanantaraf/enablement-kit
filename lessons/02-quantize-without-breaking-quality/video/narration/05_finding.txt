@@ -1,0 +1,7 @@
+But the finding I love most is this one. A quantized fourteen B model — bigger
+brain, compressed — matched the full precision eight B on quality, perplexity
+one point nine one versus one point nine oh, at thirty eight percent less
+memory. You would never guess that trade exists. You only find it by measuring.
+One honest caveat: perplexity drifts slightly worse on four bit — that's normal.
+The quiz is the sharper test. And if the server runs out of memory on full
+precision but not on four bit, you just learned why quantization exists.

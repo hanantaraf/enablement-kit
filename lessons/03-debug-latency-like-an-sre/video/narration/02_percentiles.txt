@@ -1,0 +1,6 @@
+First tool: percentiles. The p fifty is the middle experience — half your
+users get better. The p ninety five is the bad tail — your unluckiest five
+percent, and they are the ones who complain. Never trust the mean: it hides
+your worst users. And remember, latency and throughput are different dials.
+Time to first token is what a user feels; tokens per second is what the
+machine feels. You can move one without moving the other.

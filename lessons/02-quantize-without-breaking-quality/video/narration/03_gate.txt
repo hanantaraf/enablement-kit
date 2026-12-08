@@ -1,0 +1,7 @@
+So we gate. Before any benchmark, before any celebration, the quantized model
+takes the same test the full-precision model took: a twenty-question quiz, plus
+a perplexity check on a fixed text — a fluency score you can compare across
+configs. One script, one command, both numbers. The rule of this lesson: the
+gate runs before every model swap. "It passed yesterday" doesn't count. If the
+quiz drops from twenty out of twenty to seventeen, you don't ship — you
+investigate.

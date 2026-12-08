@@ -1,0 +1,5 @@
+The highest-leverage trick in model serving: make the weights four times
+smaller, and the model gets faster, not just cheaper. That's quantization — and
+every quantization story ends with "and quality was fine", said without proof.
+This lesson flips the order: you build the proof first, then take the speed.
+Lesson two of the Enablement Kit: quantize without breaking quality.

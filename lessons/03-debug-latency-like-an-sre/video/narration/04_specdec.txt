@@ -1,0 +1,7 @@
+Experiment two: speculative decoding. A small draft model guesses tokens; the
+big model verifies them. One user: five percent faster, eighty five to eighty
+nine tokens per second. Sounds great — until thirty two users, where it costs
+forty two percent of total throughput. The draft model eats the same GPU slots
+your paying users need. Benchmarking a feature at one user and shipping it for
+thirty two is how incidents are born. Find your crossover point, and write it
+down.

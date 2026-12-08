@@ -1,5 +1,7 @@
 # Lesson 03 — Debug latency like an SRE
 
+🎬 **Narrated walkthrough (2.5 min):** [video/lesson03_debug_latency_sre.mp4](video/lesson03_debug_latency_sre.mp4)
+
 **Goal:** stop guessing why a model "feels slow" — read percentiles, isolate
 prefix caching, and know when speculative decoding helps versus hurts.
 

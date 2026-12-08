@@ -1,0 +1,7 @@
+Your turn. The exercise is a decision memo: one A one hundred, thirty two
+users, first token under one hundred fifty milliseconds. Full precision eight
+B, quantized eight B, or quantized fourteen B? There is a defensible answer,
+and it lives in your C S Vs, not in your gut. Sixty to ninety minutes, about a
+dollar fifty of GPU. Then lesson three: debugging latency like an S R E —
+percentiles, prefix caching, and when speculative decoding hurts more than it
+helps. Link below.

@@ -1,5 +1,7 @@
 # Lesson 02 — Quantize without breaking quality
 
+🎬 **Narrated walkthrough (3 min):** [video/lesson02_quantize_quality_gate.mp4](video/lesson02_quantize_quality_gate.mp4)
+
 **Goal:** run INT4 quantization with an automated quality gate, so you can prove —
 not hope — that the cheaper model is still correct.
 

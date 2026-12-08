@@ -1,0 +1,6 @@
+Why does smaller mean faster? Every token the model generates, it reads every
+weight from memory. Sixteen-bit weights, fifteen point four gigabytes. Compress
+them to four bits with A W Q or GPTQ — five point nine gigabytes. Two point six
+times less data crossing the memory bus per token. Memory bandwidth is the
+bottleneck in serving, so less reading means more speed. That's the whole
+trick — and the whole risk, because compression can quietly damage the model.

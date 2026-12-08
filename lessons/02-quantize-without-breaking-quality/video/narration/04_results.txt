@@ -1,0 +1,7 @@
+The results, measured on a real A one hundred. Full precision eight B: fifteen
+point four gigabytes, eighty six tokens per second for one user. A W Q four
+bit: five point nine gigabytes, quiz twenty out of twenty, and one hundred
+seventy three tokens per second — exactly double the single-user speed. At
+thirty two users, throughput climbs from twenty four hundred to nearly four
+thousand tokens per second. Smaller, faster, and the quality gate says the
+model survived. Not hoped. Measured.
