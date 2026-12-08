@@ -1,0 +1,7 @@
+Here's what the curve looks like on real hardware. One user: eighty six tokens
+per second, first token in twenty one milliseconds. Thirty two users: twenty four
+hundred tokens per second in total. That's the magic of continuous batching: the
+server keeps every GPU slot busy, so total throughput climbs twenty eight times,
+while each individual user loses only twelve percent of their speed. This
+trade-off — a little per-user speed for a lot of total throughput — is the core
+of every serving decision you'll ever make.

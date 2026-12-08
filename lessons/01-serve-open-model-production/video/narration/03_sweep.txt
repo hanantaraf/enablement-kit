@@ -1,0 +1,6 @@
+Now the experiment. The lab client fires traffic at one, two, four, eight,
+sixteen, and thirty two simultaneous users, and measures three things per level:
+time to first token — how long a user stares at a blank screen — tokens per
+second, and requests per second. Every row lands in a CSV, tagged with the full
+configuration, so no claim floats free of its setup. One variable at a time.
+Always.

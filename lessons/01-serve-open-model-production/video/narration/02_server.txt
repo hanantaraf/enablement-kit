@@ -1,0 +1,5 @@
+First: the server. We use vLLM, the most popular open-source serving engine, on a
+rented A one hundred — about a dollar an hour, no special hardware. One script
+starts an OpenAI-compatible endpoint serving Qwen three 8B. Watch for the word
+warmup: the first request is always slow because the engine is compiling kernels
+and filling caches. Real benchmarks exclude it. Yours should too.

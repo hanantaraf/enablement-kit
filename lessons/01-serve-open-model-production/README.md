@@ -1,5 +1,7 @@
 # Lesson 01 — Serve an open model in production
 
+🎬 **Narrated walkthrough (3 min):** [video/lesson01_serve_open_model.mp4](video/lesson01_serve_open_model.mp4)
+
 **Goal:** by the end of this lesson you can start a production-grade LLM server,
 hit it with concurrent traffic, and read the throughput/latency trade-off the way
 an engineer at a model company would.

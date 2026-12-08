@@ -1,0 +1,6 @@
+Three failure modes you'll meet immediately. One: CUDA out of memory — the model
+doesn't fit; use a smaller one, or quantize, which is lesson two. Two: trusting
+the first request — that's warmup, not performance. Three: benchmarking with
+random prompts that share nothing, then wondering why prefix caching looks
+useless — that's lesson three. Every one of these mistakes has a real CSV behind
+it in the repo.

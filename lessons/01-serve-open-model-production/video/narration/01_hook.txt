@@ -1,0 +1,5 @@
+Everyone talks to AI through an app. But somebody has to serve the model behind it.
+In the next three minutes, you'll learn to do that job: start a production-grade
+model server, hit it with real traffic, and read the results the way an inference
+engineer does. This is Lesson one of the Enablement Kit: serve an open model in
+production. Every number you're about to see is reproducible with two commands.

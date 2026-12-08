@@ -1,0 +1,6 @@
+Your turn. Run the sweep yourself — forty five minutes, about a dollar of GPU —
+and answer the SRE question in the exercises: your manager needs fifty users, so
+is one A one hundred enough? Define enough as a T T F T target, and defend it
+with your CSV. Then lesson two: quantize the model, cut the memory in half, and
+prove the quality survived. Link below — every claim in this video is one
+command away.
