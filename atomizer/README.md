@@ -1,6 +1,8 @@
 # The Atomizer
 
-**Status:** 🚧 spec phase. **中文:** 内容原子化流水线——把每节课拆成多语言、平台原生的短视频。
+**Status:** ✅ v1 working — `atomize.py` generates vertical 1080×1920 shorts
+(EN cloned voice / ZH Tingting voice) per lesson scene, plus a metrics CSV.
+**中文:** 内容原子化流水线——把每节课拆成多语言、平台原生的短视频。
 
 ## What it will do
 
