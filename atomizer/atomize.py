@@ -7,14 +7,18 @@ by the lesson video pipeline). Clips are generated, never hand-copied.
 
 Usage:
   python3 atomizer/atomize.py --lesson 01 --lang en
-  python3 atomizer/atomize.py --lesson 01 --lang zh   # macOS Tingting voice
+  python3 atomizer/atomize.py --lesson 01 --lang zh            # edge-tts natural voice
+  python3 atomizer/atomize.py --lesson 01 --lang zh --voice say  # macOS Tingting fallback
 
 EN clips reuse the per-scene MP4s (Hanan cloned voice) from the lesson build.
-ZH clips re-narrate the same visuals with macOS `say` (Tingting, zh_CN) from
+ZH clips re-narrate the same visuals with edge-tts (zh-CN-XiaoxiaoNeural) from
 the lesson's video/narration_zh/*.txt translations.
 
 Output: vertical 1080x1920 MP4s in atomizer/out/<lesson>/<lang>/, plus a
 metrics CSV (atomizer/metrics.csv) row template per clip.
+
+Note: no link bar is burned into the frames by default (platforms reject
+on-screen off-platform links as marketing). Pass --link to add it back.
 """
 import argparse, glob, os, subprocess
 import imageio_ffmpeg
@@ -78,13 +82,18 @@ def dur(path):
     return 5.0
 
 
-def say_zh(text_path, out_aiff):
-    run(["say", "-v", "Tingting", "-r", "190", "-o", out_aiff,
-         "-f", text_path])
+def say_zh(text_path, out_audio, voice="edge"):
+    if voice == "edge":
+        tts = os.path.join(WORKSPACE, ".venv-tts", "bin", "edge-tts")
+        run([tts, "--voice", "zh-CN-XiaoxiaoNeural", "--rate", "+8%",
+             "-f", text_path, "--write-media", out_audio])
+    else:
+        run(["say", "-v", "Tingting", "-r", "190", "-o", out_audio,
+             "-f", text_path])
 
 
-def verticalize(src_mp4, audio, title, out_mp4, cjk=False):
-    """Scale scene to 1080 wide, pad to 1080x1920, title above, link below.
+def verticalize(src_mp4, audio, title, out_mp4, cjk=False, link=False):
+    """Scale scene to 1080 wide, pad to 1080x1920, title above.
     Holds the last frame (tpad clone) if the new audio is longer."""
     font = FONT_CJK if cjk else FONT_LATIN
     t = (title.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
@@ -93,9 +102,10 @@ def verticalize(src_mp4, audio, title, out_mp4, cjk=False):
           f"pad=1080:1920:0:(oh-ih)/2+60:color={BG},"
           f"tpad=stop_mode=clone:stop_duration=90,"
           f"drawtext=fontfile='{font}':text='{t}':fontcolor=0x89b4fa:"
-          f"fontsize=44:x=(w-text_w)/2:y=140,"
-          f"drawtext=fontfile='{FONT_LATIN}':text='github.com/hanantaraf/enablement-kit':"
-          f"fontcolor=0x7f849c:fontsize=30:x=(w-text_w)/2:y=h-130")
+          f"fontsize=44:x=(w-text_w)/2:y=140")
+    if link:
+        vf += (f",drawtext=fontfile='{FONT_LATIN}':text='github.com/hanantaraf/enablement-kit':"
+               f"fontcolor=0x7f849c:fontsize=30:x=(w-text_w)/2:y=h-130")
     run([FFMPEG, "-y", "-i", src_mp4, "-i", audio,
          "-filter_complex", f"[0:v]{vf}[v]",
          "-map", "[v]", "-map", "1:a",
@@ -107,6 +117,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lesson", required=True, choices=sorted(LESSONS))
     ap.add_argument("--lang", required=True, choices=["en", "zh"])
+    ap.add_argument("--voice", default="edge", choices=["edge", "say"],
+                    help="ZH narration voice (default: edge-tts Xiaoxiao)")
+    ap.add_argument("--link", action="store_true",
+                    help="burn the repo link bar into the bottom of the frame")
     args = ap.parse_args()
 
     L = LESSONS[args.lesson]
@@ -124,10 +138,12 @@ def main():
             audio = src  # scene MP4 already carries the cloned-voice track
         else:
             txt = sorted(glob.glob(os.path.join(narr_zh, "*.txt")))[i]
-            audio = os.path.join(out_dir, f"zh_{i}.aiff")
-            say_zh(txt, audio)
+            ext = "mp3" if args.voice == "edge" else "aiff"
+            audio = os.path.join(out_dir, f"zh_{i}.{ext}")
+            say_zh(txt, audio, voice=args.voice)
         out = os.path.join(out_dir, f"L{args.lesson}_{args.lang}_{i+1}_{scene}.mp4")
-        verticalize(src, audio, titles[i], out, cjk=(args.lang == "zh"))
+        verticalize(src, audio, titles[i], out, cjk=(args.lang == "zh"),
+                    link=args.link)
         made.append(out)
         print(f"clip {i+1}/{len(L['scenes'])}: {os.path.basename(out)} ({dur(out):.1f}s)", flush=True)
 
