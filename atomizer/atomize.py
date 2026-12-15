@@ -60,6 +60,17 @@ LESSONS = {
         "titles_zh": ["慢，从来不是一件事", "p50 与 p95",
                       "前缀缓存实测", "投机解码的双刃剑", "早九点的故障练习"],
     },
+    "p3": {
+        "dir": os.path.join(WORKSPACE, "project3-finetune"),
+        "build": "video_build_p3",
+        "scenes": ["hook", "dataset", "train", "gate", "example", "close"],
+        "titles_en": ["Fine-tune it", "The dataset is the moat",
+                      "90 steps, $0.66", "The quality gate",
+                      "Before vs after", "Full repo, all public"],
+        "titles_zh": ["训练它", "数据集才是护城河",
+                      "九十步,六十六美分", "质量门禁实测",
+                      "前后对比", "全部公开"],
+    },
 }
 
 FONT_LATIN = "/System/Library/Fonts/Menlo.ttc"
