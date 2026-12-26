@@ -10,6 +10,8 @@ see is one you can regenerate yourself.
 > 中文简介：本套件教你像生产团队一样部署、量化和调试开源大模型。每节课都有可运行的
 > 实验脚本和中英双语文本，所有数字都可用一条命令复现。
 
+**Applied AI-enablement case study:** [English](case-studies/ai-enablement-clinic-en.md) · [中文](case-studies/ai-enablement-clinic-zh.md)
+
 ---
 
 ## Who this is for
